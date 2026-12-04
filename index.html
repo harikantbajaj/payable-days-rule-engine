@@ -471,7 +471,7 @@
             <rect x="274" y="272" width="218" height="64" rx="9" fill="#182644" stroke="#6366f1" stroke-width="1.5" />
             <text x="286" y="294" fill="#c7d2fe" font-size="12" font-weight="700">Smart Queue (Redis)</text>
             <text x="286" y="312" fill="#9fb0da" font-size="10.5">Recalculates ONLY changed users</text>
-            <text x="286" y="326" fill="#94a3b8" font-size="9.5">Changed-user delta queue (benchmark pending)</text>
+            <text x="286" y="326" fill="#94a3b8" font-size="9.5">Delta queue (benchmark pending)</text>
           </g>
 
           <!-- LAYER 3 NODES -->
@@ -641,145 +641,147 @@
           <strong style="font-size:12.5px; color:#e6ecff;">Visual End-to-End Flowchart: First Step → 15-Min / Daily / Weekly Sync → Decision Gate → Final Monthly Lock &amp; Retro</strong>
           <span class="small" style="color:#94a3b8;">Click any phase button below to filter the detailed step cards</span>
         </div>
-        <svg viewBox="0 0 1160 450" width="100%" style="min-width:860px; display:block;" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 1200 548" width="100%" style="min-width:960px; display:block; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <marker id="fcCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" /></marker>
-            <marker id="fcGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" /></marker>
-            <marker id="fcAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" /></marker>
-            <marker id="fcPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7" /></marker>
-            <marker id="fcRose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e" /></marker>
+            <marker id="fcCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" /></marker>
+            <marker id="fcGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" /></marker>
+            <marker id="fcAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" /></marker>
+            <marker id="fcPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7" /></marker>
+            <marker id="fcRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e" /></marker>
+            <linearGradient id="fcBand1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d172a"/><stop offset="100%" stop-color="#111d34"/></linearGradient>
+            <linearGradient id="fcBand2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#121229"/><stop offset="100%" stop-color="#181633"/></linearGradient>
+            <linearGradient id="fcBand3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1f20"/><stop offset="100%" stop-color="#0f2626"/></linearGradient>
+            <linearGradient id="fcExportGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065f46"/><stop offset="100%" stop-color="#047857"/></linearGradient>
           </defs>
 
-          <!-- ROW 1 BAND: SETUP & DATA SYNC -->
-          <rect x="8" y="8" width="1144" height="128" rx="11" fill="#0f172a" stroke="#1e3a5f" stroke-width="1.2" />
-          <text x="20" y="26" fill="#38bdf8" font-size="10.5" font-weight="800">ROW 1 • FIRST-TIME SETUP &amp; SCHEDULED API / UPLOAD SYNC (15-MIN + DAILY)</text>
+          <!-- ==================== LAYER A: ROW BAND BACKGROUNDS ==================== -->
+          <!-- ROW 1 BAND -->
+          <rect x="10" y="10" width="1180" height="154" rx="14" fill="url(#fcBand1)" stroke="#1e3a5f" stroke-width="1.3" />
+          <rect x="24" y="20" width="234" height="22" rx="11" fill="#0b2545" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1" />
+          <text x="36" y="34.5" fill="#38bdf8" font-size="9.5" font-weight="800" letter-spacing="0.4">ROW 1 • SETUP &amp; DATA SYNC</text>
+          <text x="272" y="34.5" fill="#64748b" font-size="9.5" font-weight="600">One-Time Config → Live 15-Min Punches &amp; Daily Master Sync</text>
 
+          <!-- ROW 2 BAND -->
+          <rect x="10" y="204" width="1180" height="174" rx="14" fill="url(#fcBand2)" stroke="#3b1f5e" stroke-width="1.3" />
+          <rect x="24" y="214" width="208" height="22" rx="11" fill="#23123d" stroke="#7c3aed" stroke-opacity="0.55" stroke-width="1" />
+          <text x="36" y="228.5" fill="#c084fc" font-size="9.5" font-weight="800" letter-spacing="0.4">ROW 2 • ENGINE &amp; HR REVIEW</text>
+
+          <!-- ROW 3 BAND -->
+          <rect x="10" y="418" width="1180" height="120" rx="14" fill="url(#fcBand3)" stroke="#065f46" stroke-width="1.3" />
+          <rect x="24" y="428" width="224" height="22" rx="11" fill="#062e26" stroke="#10b981" stroke-opacity="0.55" stroke-width="1" />
+          <text x="36" y="442.5" fill="#34d399" font-size="9.5" font-weight="800" letter-spacing="0.4">ROW 3 • LOCK, EXPORT &amp; RETRO</text>
+
+          <!-- ==================== LAYER B: STEP CARDS ==================== -->
           <!-- Step 1 -->
-          <rect x="20" y="38" width="196" height="84" rx="9" fill="#15223d" stroke="#38bdf8" stroke-width="1.6" />
-          <text x="30" y="57" fill="#38bdf8" font-size="10" font-weight="800">STEP 1 • ONE-TIME SETUP</text>
-          <text x="30" y="74" fill="#e6ecff" font-size="12" font-weight="700">Buckets, Shifts &amp; Holidays</text>
-          <text x="30" y="91" fill="#9fb0da" font-size="10">Configure Buckets, Pairing,</text>
-          <text x="30" y="106" fill="#9fb0da" font-size="10">State Calendars &amp; Caps</text>
-
-          <!-- Arrow 1 -> 2 -->
-          <path d="M 216 80 L 244 80" stroke="#38bdf8" stroke-width="2.2" fill="none" marker-end="url(#fcCyan)" />
+          <rect x="24" y="52" width="204" height="98" rx="10" fill="#14233e" stroke="#38bdf8" stroke-width="1.5" />
+          <text x="36" y="72" fill="#38bdf8" font-size="9.5" font-weight="800">STEP 1 • ONE-TIME SETUP</text>
+          <text x="36" y="92" fill="#f8fafc" font-size="12" font-weight="700">Buckets, Shifts &amp; Holidays</text>
+          <text x="36" y="112" fill="#9fb0da" font-size="10">Configure Pairing &amp; Hour Bands</text>
+          <text x="36" y="129" fill="#9fb0da" font-size="10">State Calendars, Late &amp; Caps</text>
 
           <!-- Step 2 -->
-          <rect x="248" y="38" width="212" height="84" rx="9" fill="#15223d" stroke="#38bdf8" stroke-width="1.6" />
-          <text x="258" y="57" fill="#38bdf8" font-size="10" font-weight="800">STEP 2 • EMPLOYEE LINKING</text>
-          <text x="258" y="74" fill="#e6ecff" font-size="12" font-weight="700">Dept / Role → Bucket Mapper</text>
-          <text x="258" y="91" fill="#9fb0da" font-size="10">Priority #1 → #2 → Fallback</text>
-          <text x="258" y="106" fill="#6ee7b7" font-size="10">Zero-Gap Coverage Verified</text>
-
-          <!-- Arrow 2 -> 3 & 4 -->
-          <path d="M 460 66 L 494 66" stroke="#10b981" stroke-width="2.2" fill="none" marker-end="url(#fcGreen)" />
-          <path d="M 460 96 L 478 96 L 478 96 L 494 96" stroke="#10b981" stroke-width="2" fill="none" marker-end="url(#fcGreen)" />
+          <rect x="260" y="52" width="216" height="98" rx="10" fill="#14233e" stroke="#38bdf8" stroke-width="1.5" />
+          <text x="272" y="72" fill="#38bdf8" font-size="9.5" font-weight="800">STEP 2 • EMPLOYEE LINK</text>
+          <text x="272" y="92" fill="#f8fafc" font-size="12" font-weight="700">Dept / Role → Bucket Map</text>
+          <text x="272" y="112" fill="#9fb0da" font-size="10">Priority #1 → #2 → Fallback</text>
+          <text x="272" y="129" fill="#34d399" font-size="10" font-weight="600">Zero-Gap Coverage Verified</text>
 
           <!-- Step 3 (15 Min) -->
-          <rect x="498" y="36" width="206" height="42" rx="8" fill="#0f2925" stroke="#10b981" stroke-width="1.6" />
-          <text x="508" y="53" fill="#34d399" font-size="10" font-weight="800">STEP 3 • EVERY 15 MINS</text>
-          <text x="508" y="69" fill="#e6ecff" font-size="11" font-weight="700">Raw Punches: /timeEventReq + Truein</text>
+          <rect x="514" y="52" width="256" height="45" rx="9" fill="#0d2925" stroke="#10b981" stroke-width="1.5" />
+          <text x="526" y="69" fill="#34d399" font-size="9.5" font-weight="800">STEP 3 • EVERY 15 MINS</text>
+          <text x="526" y="86" fill="#f8fafc" font-size="10.5" font-weight="700">Punches: /timeEventReq + Truein</text>
 
           <!-- Step 4 (Daily) -->
-          <rect x="498" y="84" width="206" height="42" rx="8" fill="#0f2925" stroke="#10b981" stroke-width="1.6" />
-          <text x="508" y="101" fill="#34d399" font-size="10" font-weight="800">STEP 4 • DAILY (06:00 &amp; 23:30)</text>
-          <text x="508" y="117" fill="#e6ecff" font-size="11" font-weight="700">/workers + /absences + Rosters CSV</text>
+          <rect x="514" y="105" width="256" height="45" rx="9" fill="#0d2925" stroke="#10b981" stroke-width="1.5" />
+          <text x="526" y="122" fill="#34d399" font-size="9.5" font-weight="800">STEP 4 • DAILY (06:00 &amp; 23:30)</text>
+          <text x="526" y="139" fill="#f8fafc" font-size="10.5" font-weight="700">/workers + /absences + Rosters</text>
 
-          <!-- Arrows 3 & 4 -> 5 -->
-          <path d="M 704 57 L 736 74" stroke="#f59e0b" stroke-width="2.2" fill="none" marker-end="url(#fcAmber)" />
-          <path d="M 704 105 L 736 88" stroke="#f59e0b" stroke-width="2.2" fill="none" marker-end="url(#fcAmber)" />
-
-          <!-- Step 5 (Sanitize & Link) -->
-          <rect x="740" y="38" width="396" height="84" rx="9" fill="#231c0f" stroke="#f59e0b" stroke-width="1.8" />
-          <text x="752" y="57" fill="#fbbf24" font-size="10" font-weight="800">STEP 5 • AUTO SANITIZE, DEBOUNCE &amp; JOIN ON PersonNumber</text>
-          <text x="752" y="75" fill="#e6ecff" font-size="12" font-weight="700">Strip +00:00 → IST • Fix 23.98:00 • Drop ORA_WITHDRAWN • Ignore 9h Cap</text>
-          <text x="752" y="93" fill="#cbd5e1" font-size="10.5">3m Debounce • Block &gt;365d Typos • Source Precedence (Override &gt; Raw &gt; Backup &gt; CSV)</text>
-          <text x="752" y="109" fill="#fbbf24" font-size="10">Saves clean canonical rows → pushes ONLY changed users to Dirty Queue!</text>
-
-          <!-- Connector Row 1 (Step 5) -> Row 2 (Step 6) -->
-          <path d="M 938 122 L 938 144 L 130 144 L 130 166" stroke="#a855f7" stroke-width="2.4" fill="none" marker-end="url(#fcPurple)" />
-
-          <!-- ROW 2 BAND: RULE ENGINE CALCULATION & EXCEPTION REVIEW -->
-          <rect x="8" y="152" width="1144" height="130" rx="11" fill="#0f172a" stroke="#3b1f5e" stroke-width="1.2" />
-          <text x="20" y="170" fill="#c084fc" font-size="10.5" font-weight="800">ROW 2 • RULE ENGINE CALCULATION (15-MIN / DAILY + WEEKLY) &amp; HR EXCEPTION REVIEW</text>
+          <!-- Step 5 (Sanitize & Join) -->
+          <rect x="808" y="52" width="368" height="98" rx="10" fill="#231c0f" stroke="#f59e0b" stroke-width="1.7" />
+          <text x="820" y="72" fill="#fbbf24" font-size="9.5" font-weight="800">STEP 5 • SANITIZE &amp; JOIN ON PersonNumber</text>
+          <text x="820" y="92" fill="#f8fafc" font-size="12" font-weight="700">Clean Feeds &amp; Apply Source Precedence</text>
+          <text x="820" y="112" fill="#cbd5e1" font-size="10">IST Fix • Drop ORA_WITHDRAWN • 3m Debounce</text>
+          <text x="820" y="129" fill="#fbbf24" font-size="10">Ignore 9h Cap • Queue ONLY changed users</text>
 
           <!-- Step 6 (Daily Calc) -->
-          <rect x="20" y="180" width="278" height="90" rx="9" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.8" />
-          <text x="32" y="199" fill="#a5b4fc" font-size="10" font-weight="800">STEP 6 • EVERY 15 MINS / DAILY</text>
-          <text x="32" y="217" fill="#e6ecff" font-size="12" font-weight="700">Daily Rule Engine (Changed Users)</text>
-          <text x="32" y="234" fill="#cbd5e1" font-size="10">6 Pairing Modes • Half-Day Shift • Deficit Break</text>
-          <text x="32" y="249" fill="#cbd5e1" font-size="10">Hour Bands • Late/Early 1..N • Built-In WO/PH CO</text>
-          <text x="32" y="263" fill="#a5b4fc" font-size="10">+ Phase A → B Plug-Ins (Geo-Fence, Visits, Camp)</text>
-
-          <!-- Arrow 6 -> 7 -->
-          <path d="M 298 225 L 330 225" stroke="#a855f7" stroke-width="2.2" fill="none" marker-end="url(#fcPurple)" />
+          <rect x="24" y="252" width="268" height="112" rx="10" fill="#1c1b47" stroke="#818cf8" stroke-width="1.7" />
+          <text x="36" y="272" fill="#a5b4fc" font-size="9.5" font-weight="800">STEP 6 • EVERY 15 MINS / DAILY</text>
+          <text x="36" y="292" fill="#f8fafc" font-size="12" font-weight="700">Daily Rule Engine (Delta)</text>
+          <text x="36" y="311" fill="#cbd5e1" font-size="10">6 Pairing Modes • Half-Day Shift</text>
+          <text x="36" y="328" fill="#cbd5e1" font-size="10">Deficit Break • Bands • Late 1..N</text>
+          <text x="36" y="346" fill="#a5b4fc" font-size="10">+ Phase A → B Plug-Ins &amp; Comp-Off</text>
 
           <!-- Step 7 (Weekly Rules) -->
-          <rect x="334" y="180" width="276" height="90" rx="9" fill="#1e1b4b" stroke="#a855f7" stroke-width="1.8" />
-          <text x="346" y="199" fill="#c084fc" font-size="10" font-weight="800">STEP 7 • WEEKLY (SUN NIGHT)</text>
-          <text x="346" y="217" fill="#e6ecff" font-size="12" font-weight="700">Multi-Day Quota &amp; Sandwich Pass</text>
-          <text x="346" y="234" fill="#cbd5e1" font-size="10">Weekly Quota (40/45/48h • 12h/day Cap • Prorated)</text>
-          <text x="346" y="249" fill="#cbd5e1" font-size="10">Arbitrary-Length Sandwich (Absent Flanks Only)</text>
-          <text x="346" y="263" fill="#c084fc" font-size="10">+ Phase C → D Plug-Ins (WFH Cap, Streak, Peak CO)</text>
+          <rect x="324" y="252" width="268" height="112" rx="10" fill="#1d1845" stroke="#a855f7" stroke-width="1.7" />
+          <text x="336" y="272" fill="#c084fc" font-size="9.5" font-weight="800">STEP 7 • WEEKLY (SUN NIGHT)</text>
+          <text x="336" y="292" fill="#f8fafc" font-size="12" font-weight="700">Multi-Day Quota &amp; Sandwich</text>
+          <text x="336" y="311" fill="#cbd5e1" font-size="10">Weekly Quota (40/45/48h • 12h Cap)</text>
+          <text x="336" y="328" fill="#cbd5e1" font-size="10">Full-Span Sandwich (Absent Flanks)</text>
+          <text x="336" y="346" fill="#d8b4fe" font-size="10">+ Phase C → D Plug-Ins (WFH / Streak)</text>
 
-          <!-- Arrow 7 -> 8 -->
-          <path d="M 610 225 L 642 225" stroke="#f59e0b" stroke-width="2.2" fill="none" marker-end="url(#fcAmber)" />
+          <!-- Step 8 (Exception Review) -->
+          <rect x="624" y="252" width="272" height="112" rx="10" fill="#231c0f" stroke="#f59e0b" stroke-width="1.7" />
+          <text x="636" y="272" fill="#fbbf24" font-size="9.5" font-weight="800">STEP 8 • DAILY + 12TH–14TH SLA</text>
+          <text x="636" y="292" fill="#f8fafc" font-size="12" font-weight="700">HR Review &amp; Maker-Checker</text>
+          <text x="636" y="311" fill="#cbd5e1" font-size="10">Auto-approve ~90% clean days</text>
+          <text x="636" y="328" fill="#cbd5e1" font-size="10">12th Remind → 14th Escalate SLA</text>
+          <text x="636" y="346" fill="#fbbf24" font-size="10">1-Click "Why?" Drawer (Raw Kept)</text>
 
-          <!-- Step 8 (Exception Review & 12-14 SLA) -->
-          <rect x="646" y="180" width="268" height="90" rx="9" fill="#231c0f" stroke="#f59e0b" stroke-width="1.8" />
-          <text x="658" y="199" fill="#fbbf24" font-size="10" font-weight="800">STEP 8 • DAILY + 12TH–14TH SLA</text>
-          <text x="658" y="217" fill="#e6ecff" font-size="12" font-weight="700">HR Editable Table &amp; Maker-Checker</text>
-          <text x="658" y="234" fill="#cbd5e1" font-size="10">Auto-approve ~90% clean days • Flag ONLY issues</text>
-          <text x="658" y="249" fill="#cbd5e1" font-size="10">12th Remind → 14th Escalate → Maker/Checker Edit</text>
-          <text x="658" y="263" fill="#fbbf24" font-size="10">1-Click "Why?" Drawer (raw punches never erased!)</text>
-
-          <!-- Arrow 8 -> Decision Diamond -->
-          <path d="M 914 225 L 946 225" stroke="#f43f5e" stroke-width="2.2" fill="none" marker-end="url(#fcRose)" />
-
-          <!-- DECISION DIAMOND: 0 BLOCKERS & MATH PROOF PASS? -->
-          <polygon points="1044,174 1140,225 1044,276 948,225" fill="#2b1220" stroke="#f43f5e" stroke-width="2" />
-          <text x="1044" y="214" text-anchor="middle" fill="#fda4af" font-size="10" font-weight="800">LOCK GATE</text>
-          <text x="1044" y="230" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">0 Blockers &amp;</text>
-          <text x="1044" y="244" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">Pay+LOP == Act?</text>
-
-          <!-- NO loop back from Diamond -> Step 8 -->
-          <path d="M 1044 174 L 1044 162 L 780 162 L 780 179" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="5,3" fill="none" marker-end="url(#fcRose)" />
-          <text x="912" y="159" text-anchor="middle" fill="#fb7185" font-size="10" font-weight="800">NO → Fix Pending Leave / Missing Roster / Unmapped Gap</text>
-
-          <!-- YES arrow down from Diamond -> Row 3 (Step 9) -->
-          <path d="M 1044 276 L 1044 304 L 300 304 L 300 326" stroke="#10b981" stroke-width="2.4" fill="none" marker-end="url(#fcGreen)" />
-          <text x="1055" y="296" fill="#34d399" font-size="10.5" font-weight="800">YES (PASS!)</text>
-
-          <!-- ROW 3 BAND: MONTHLY LOCK, EXPORT & RETRO -->
-          <rect x="8" y="312" width="1144" height="128" rx="11" fill="#0f172a" stroke="#065f46" stroke-width="1.2" />
-          <text x="20" y="330" fill="#34d399" font-size="10.5" font-weight="800">ROW 3 • MONTHLY CUTOFF LOCK (15TH), FINAL EXPORT &amp; POST-LOCK RETRO LEDGER</text>
+          <!-- Decision Diamond -->
+          <polygon points="1054,252 1172,308 1054,364 936,308" fill="#2b1220" stroke="#f43f5e" stroke-width="2" />
+          <text x="1054" y="294" text-anchor="middle" fill="#fda4af" font-size="9.5" font-weight="800">LOCK GATE</text>
+          <text x="1054" y="311" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">0 Blockers &amp;</text>
+          <text x="1054" y="328" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">Pay + LOP == Act?</text>
 
           <!-- Step 9 (Lock) -->
-          <rect x="20" y="340" width="350" height="86" rx="9" fill="#0f2925" stroke="#10b981" stroke-width="2" />
-          <text x="32" y="359" fill="#34d399" font-size="10" font-weight="800">STEP 9 • MONTHLY (15TH CUTOFF)</text>
-          <text x="32" y="377" fill="#ffffff" font-size="12.5" font-weight="800">Freeze Immutable 16th–15th Cycle Snapshot</text>
-          <text x="32" y="395" fill="#cbd5e1" font-size="10.5">Monthly Late Grace Counter + Final Leave Sweep</text>
-          <text x="32" y="411" fill="#6ee7b7" font-size="10.5">Locks pay_cycles immutably (Exact ×10,000 Math Proof!)</text>
+          <rect x="24" y="460" width="352" height="66" rx="10" fill="#0d2925" stroke="#10b981" stroke-width="1.8" />
+          <text x="36" y="478" fill="#34d399" font-size="9.5" font-weight="800">STEP 9 • MONTHLY (15TH CUTOFF)</text>
+          <text x="36" y="497" fill="#ffffff" font-size="12" font-weight="800">Freeze Immutable 16th–15th Snapshot</text>
+          <text x="36" y="514" fill="#a7f3d0" font-size="10">Monthly Grace Sweep • Exact ×10,000 Math Proof</text>
 
-          <!-- Arrow 9 -> 10 -->
-          <path d="M 370 383 L 414 383" stroke="#10b981" stroke-width="2.4" fill="none" marker-end="url(#fcGreen)" />
-
-          <!-- Step 10 (Export) -->
-          <rect x="418" y="340" width="340" height="86" rx="9" fill="#065f46" stroke="#34d399" stroke-width="2" />
-          <text x="430" y="359" fill="#a7f3d0" font-size="10" font-weight="800">STEP 10A • FINAL OUTPUT</text>
-          <text x="430" y="378" fill="#ffffff" font-size="13" font-weight="800">Export Final Payable Days Table</text>
-          <text x="430" y="396" fill="#ecfdf5" font-size="10.5">Active • Payable • LOP • Unpaid Off • Comp-Off • OT</text>
-          <text x="430" y="412" fill="#a7f3d0" font-size="10">CSV / Excel / JSON / API (with CALENDAR or FIXED_26)</text>
-
-          <!-- Arrow 10A -> 10B (Post-Lock Retro) -->
-          <path d="M 758 383 L 800 383" stroke="#a855f7" stroke-width="2.2" fill="none" marker-end="url(#fcPurple)" />
+          <!-- Step 10A (Export) -->
+          <rect x="414" y="460" width="364" height="66" rx="10" fill="url(#fcExportGrad)" stroke="#34d399" stroke-width="2" />
+          <text x="426" y="478" fill="#a7f3d0" font-size="9.5" font-weight="800">STEP 10A • FINAL OUTPUT</text>
+          <text x="426" y="497" fill="#ffffff" font-size="12.5" font-weight="800">Export Final Payable Days Table</text>
+          <text x="426" y="514" fill="#ecfdf5" font-size="10">Active • Payable • LOP • Comp-Off • OT (CSV/API)</text>
 
           <!-- Step 10B (Retro Ledger) -->
-          <rect x="804" y="340" width="332" height="86" rx="9" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.8" />
-          <text x="816" y="359" fill="#c084fc" font-size="10" font-weight="800">STEP 10B • POST-LOCK CHANGES</text>
-          <text x="816" y="377" fill="#ffffff" font-size="12.5" font-weight="700">Retroactive ±Days Ledger (Next Cycle)</text>
-          <text x="816" y="395" fill="#cbd5e1" font-size="10.5">Late punch/leave approvals NEVER mutate locked cycle!</text>
-          <text x="816" y="411" fill="#c084fc" font-size="10">Posts clean signed ±Days into retro_adjustments → Next Month</text>
+          <rect x="816" y="460" width="360" height="66" rx="10" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.7" />
+          <text x="828" y="478" fill="#c084fc" font-size="9.5" font-weight="800">STEP 10B • POST-LOCK CHANGES</text>
+          <text x="828" y="497" fill="#ffffff" font-size="12" font-weight="700">Retroactive ±Days Ledger (Next Cycle)</text>
+          <text x="828" y="514" fill="#d8b4fe" font-size="10">Locked cycle safe • Signed ±Days → Next Month</text>
+
+          <!-- ==================== LAYER C: ALL ARROWS & BADGES ON TOP ==================== -->
+          <!-- Row 1 internal arrows -->
+          <path d="M 228 101 L 256 101" stroke="#38bdf8" stroke-width="2.2" fill="none" marker-end="url(#fcCyan)" />
+          <path d="M 476 101 L 494 101 L 494 74 L 510 74" stroke="#10b981" stroke-width="2" fill="none" marker-end="url(#fcGreen)" />
+          <path d="M 476 101 L 494 101 L 494 127 L 510 127" stroke="#10b981" stroke-width="2" fill="none" marker-end="url(#fcGreen)" />
+          <path d="M 770 74 L 788 74 L 788 101 L 804 101" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#fcAmber)" />
+          <path d="M 770 127 L 788 127 L 788 101 L 804 101" stroke="#f59e0b" stroke-width="2" fill="none" />
+
+          <!-- Inter-Row 1 -> Row 2 (Step 5 -> Step 6, clear of Row 2 badge!) -->
+          <path d="M 992 150 L 992 184 L 258 184 L 258 248" stroke="#a855f7" stroke-width="2.4" fill="none" marker-end="url(#fcPurple)" />
+          <rect x="498" y="172" width="256" height="24" rx="12" fill="#1b1136" stroke="#a855f7" stroke-width="1.3" />
+          <text x="626" y="187.5" text-anchor="middle" fill="#e9d5ff" font-size="9.8" font-weight="700">Dirty Queue • Changed Users Only</text>
+
+          <!-- Row 2 internal arrows -->
+          <path d="M 292 308 L 320 308" stroke="#a855f7" stroke-width="2.2" fill="none" marker-end="url(#fcPurple)" />
+          <path d="M 592 308 L 620 308" stroke="#f59e0b" stroke-width="2.2" fill="none" marker-end="url(#fcAmber)" />
+          <path d="M 896 308 L 932 308" stroke="#f43f5e" stroke-width="2.2" fill="none" marker-end="url(#fcRose)" />
+
+          <!-- NO loop back from Diamond -> Step 8 (cleanly inside Row 2 top lane!) -->
+          <path d="M 1054 252 L 1054 226 L 760 226 L 760 248" stroke="#f43f5e" stroke-width="1.9" stroke-dasharray="5,3" fill="none" marker-end="url(#fcRose)" />
+          <rect x="780" y="215" width="254" height="22" rx="11" fill="#321020" stroke="#f43f5e" stroke-width="1.2" />
+          <text x="907" y="229.5" text-anchor="middle" fill="#fda4af" font-size="9.5" font-weight="700">NO • Fix Leave / Roster / Gap</text>
+
+          <!-- Inter-Row 2 -> Row 3 (Diamond YES -> Step 9, clear of Row 3 badge!) -->
+          <path d="M 1054 364 L 1054 398 L 302 398 L 302 456" stroke="#10b981" stroke-width="2.4" fill="none" marker-end="url(#fcGreen)" />
+          <rect x="572" y="386" width="212" height="24" rx="12" fill="#072c23" stroke="#10b981" stroke-width="1.3" />
+          <text x="678" y="401.5" text-anchor="middle" fill="#6ee7b7" font-size="9.8" font-weight="800">YES (PASS) • Ready to Lock</text>
+
+          <!-- Row 3 internal arrows -->
+          <path d="M 376 493 L 410 493" stroke="#10b981" stroke-width="2.4" fill="none" marker-end="url(#fcGreen)" />
+          <path d="M 778 493 L 812 493" stroke="#a855f7" stroke-width="2.2" fill="none" marker-end="url(#fcPurple)" />
         </svg>
       </div>
 
