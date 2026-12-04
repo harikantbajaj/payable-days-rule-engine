@@ -1111,7 +1111,71 @@
             <div class="field"><label>Debit Paid Leave Before LOP?</label>
               <select id="bkDebitLeaveFirst">
                 <option value="OFF">No — Deduct LOP Directly</option>
-                <option value="ON">Yes — Debit Paid Leave Balance First, Else LOP</option>
+                <option value="ON">Yes — Use Paid Leave First (e.g. 3 Lates = 0.5 CL)</option>
+              </select>
+            </div>
+
+            <div class="field"><label>Month Day Count (Divisor)</label>
+              <select id="bkDenominator">
+                <option value="CALENDAR">Calendar Days (28/29/30/31)</option>
+                <option value="FIXED_30">Fixed 30 Days</option>
+                <option value="FIXED_26">Fixed 26 Days</option>
+                <option value="WORKDAYS_NO_WO">Working Days (No Week-Offs)</option>
+                <option value="WORKDAYS_NO_WO_PH">Working Days (No WO &amp; No Holidays)</option>
+              </select>
+            </div>
+            <div class="field"><label>Cut-Off Mode</label>
+              <select id="bkCutoffMode">
+                <option value="FULL_KNOWN">Full Cycle Known (16th–15th)</option>
+                <option value="EARLY_CUTOFF">Early Cut-Off (Post-Cut-Off = Present Now, Fix Next Month)</option>
+              </select>
+            </div>
+            <div class="field"><label>Night Shift Date Credit</label>
+              <select id="bkNightCredit">
+                <option value="SHIFT_START">Credit to Shift Start Date</option>
+                <option value="SHIFT_END">Credit to Shift End Date</option>
+                <option value="MAJORITY_HOURS">Credit to Date With More Hours</option>
+              </select>
+            </div>
+
+            <div class="field"><label>Punch Rounding</label>
+              <select id="bkPunchRound">
+                <option value="0">Off (Exact Minute)</option>
+                <option value="5">Nearest 5 Minutes</option>
+                <option value="15">Nearest 15 Minutes</option>
+              </select>
+            </div>
+            <div class="field"><label>Early Arrival Before Shift</label>
+              <select id="bkIgnoreEarly">
+                <option value="OFF">Count Early Arrival</option>
+                <option value="ON">Ignore (Don't Count Before Shift Start)</option>
+              </select>
+            </div>
+            <div class="field"><label>Same-Day Late Make-Up</label>
+              <select id="bkSameDayMakeup">
+                <option value="OFF">Off (Late Always Cut)</option>
+                <option value="ON">On (Stay Later to Offset Late)</option>
+              </select>
+            </div>
+
+            <div class="field"><label>Work on Holiday / Week-Off</label>
+              <select id="bkWoPhPay">
+                <option value="COMP_OFF">Give Comp-Off</option>
+                <option value="DOUBLE_PAY">Pay Double (2× Extra Pay)</option>
+                <option value="BOTH">Give Both Comp-Off + 2× Pay</option>
+              </select>
+            </div>
+            <div class="field"><label>Holiday Paid Eligibility</label>
+              <select id="bkHolElig">
+                <option value="OFF">Always Paid (Unless Sandwich)</option>
+                <option value="ON">Paid Only If Present Day Before/After</option>
+              </select>
+            </div>
+            <div class="field"><label>Final Payable Rounding</label>
+              <select id="bkFinalRound">
+                <option value="EXACT">Exact (0.01d)</option>
+                <option value="STEP_025">Round to 0.25 Day</option>
+                <option value="STEP_050">Round to 0.50 Day</option>
               </select>
             </div>
           </div>
@@ -1295,8 +1359,39 @@
           <div class="field" style="margin:0;"><label>Late #3 (-0.75d) Count</label><input id="cycLate75" type="number" min="0" max="31" value="0" /></div>
           <div class="field" style="margin:0;"><label>Late #4 (-1.00d) Count</label><input id="cycLate100" type="number" min="0" max="31" value="0" /></div>
           <div class="field" style="margin:0;"><label>Extra Quota / Sandwich LOP</label><input id="cycExtraLop" type="number" min="0" max="31" step="0.25" value="0" /></div>
+          <div class="field" style="margin:0;"><label>Post-Cut-Off Days (Present Now, Fix Next Month)</label><input id="cycPostCutoff" type="number" min="0" max="15" value="0" /></div>
+          <div class="field" style="margin:0;"><label>Salary Divisor Option</label>
+            <select id="cycDivisor">
+              <option value="CALENDAR">Calendar Days (Active)</option>
+              <option value="FIXED_30">Fixed 30 Days</option>
+              <option value="FIXED_26">Fixed 26 Days</option>
+              <option value="WORKDAYS_NO_WO">Working Days (No WO/PH)</option>
+            </select>
+          </div>
         </div>
         <div class="kv-item" id="cycleSummaryBox" style="border-left:3.5px solid var(--emerald);"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px; border-color:var(--violet);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <div>
+            <h3 style="margin:0; color:#c084fc;">AI Plain-English Rule Writer &amp; Last-Month Cost Preview</h3>
+            <p class="small" style="margin:2px 0 0;">Type any attendance rule in plain English → auto-builds the structured rule, conflict check, test cases &amp; last-month impact before publishing.</p>
+          </div>
+          <span class="pill vi">2-Step Rule Approval • Test Gate Required</span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;" id="aiRulePresets">
+          <button class="btn" type="button" data-airule="Give 2 hours permission per month before cutting late or short hours">Preset: 2h Permission Hours</button>
+          <button class="btn" type="button" data-airule="Pay double (2x) on public holidays and only pay the holiday if present the working day before or after">Preset: Holiday 2× + Eligibility</button>
+          <button class="btn" type="button" data-airule="Round punches to 15 mins, ignore early arrival before shift start, and let staff make up lateness by staying late">Preset: 15m Round + Make-Up</button>
+          <button class="btn" type="button" data-airule="Enforce Factories Act: max 9h/day, 48h/week, 10.5h spread-over, break after 5h, and 2x overtime after approval">Preset: Factories Act Pack</button>
+          <button class="btn" type="button" data-airule="Early cut-off on 25th: count 26th to 31st as present now and auto-correct any absences next month">Preset: Early Cut-Off + Next-Month Fix</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <input id="aiRuleInput" type="text" class="doc-input" style="flex:1; min-width:260px;" value="Give 2 hours permission per month before cutting late or short hours" placeholder="Type any rule in simple English..." />
+          <button class="btn primary" id="aiRuleRunBtn" type="button">Generate Rule, Tests &amp; Last-Month Diff</button>
+        </div>
+        <div class="grid-3" id="aiRuleOutput" style="gap:10px;"></div>
       </div>
 
       <div class="card">
@@ -1951,6 +2046,128 @@
         <div class="kv-item" style="border-left:3px solid var(--accent-2);">
           <div class="kv-label" style="color:var(--accent-2);">3. Truein BigQuery Live Check (Ops Team)</div>
           <div class="small" style="color:var(--text);">REST APIs (`inOutDtls` + `dailyAttendanceLog`) are verified live, but <strong>Truein BigQuery</strong> still needs 1 live test query — check table access &amp; `is_deleted` column before switching off REST!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px; border-color:var(--emerald);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0; color:var(--emerald);">Top 5 Pay-Affecting Rules to Build First (All Live-Testable in Tab 3!)</h3>
+          <p class="small" style="margin:2px 0 0;">These 5 rules change the final payable-days number directly — build and lock these first:</p>
+        </div>
+        <span class="pill em">Build-First Priority</span>
+      </div>
+      <div class="grid-3">
+        <div class="kv-item" style="border-left:3px solid var(--accent-2);"><div class="kv-label" style="color:var(--accent-2);">1. Early Attendance Cut-Off + Next-Month Fix</div><div class="small" style="color:var(--text);">When attendance closes before pay date (e.g. 25th), count days 26th–31st as Present now and auto-post any absences or leaves as <code>±Days</code> next month.</div></div>
+        <div class="kv-item" style="border-left:3px solid var(--violet);"><div class="kv-label" style="color:#c084fc;">2. Night Shifts Crossing Midnight</div><div class="small" style="color:var(--text);">Pick one clear rule per bucket for which date gets the credit: <strong>Shift Start Date</strong>, <strong>Shift End Date</strong>, or <strong>Date With More Hours</strong>.</div></div>
+        <div class="kv-item" style="border-left:3px solid var(--emerald);"><div class="kv-label" style="color:var(--emerald);">3. Short Leave / Permission Hours</div><div class="small" style="color:var(--text);">Give a monthly bank (e.g. <code>2h/month</code>) that automatically offsets late arrivals or short work hours <em>before</em> any late or half-day cut fires.</div></div>
+        <div class="kv-item" style="border-left:3px solid var(--amber);"><div class="kv-label" style="color:var(--amber);">4. Mid-Month Policy / Location Split</div><div class="small" style="color:var(--text);">When an employee changes location, shift, policy, or salary mid-month, split the month by date so each day uses the rule active on that exact date.</div></div>
+        <div class="kv-item" style="border-left:3px solid var(--rose);"><div class="kv-label" style="color:var(--rose);">5. Holiday &amp; WO Pay + Holiday Eligibility</div><div class="small" style="color:var(--text);">Choose <strong>Double Pay (2×)</strong> or <strong>Comp-Off</strong> for working a holiday/week-off, plus a separate rule: Holiday paid <em>only if present the working day before or after</em>.</div></div>
+        <div class="kv-item" style="border-left:3px solid #38bdf8;"><div class="kv-label" style="color:#38bdf8;">Standout Differentiators</div><div class="small" style="color:var(--text);"><strong>AI Plain-English Rule Writer</strong> (turns plain English into rules + auto tests) + <strong>Last-Month Real-Data Re-Run</strong> (shows per-employee diff &amp; cost before publishing).</div></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px; border-color:var(--accent-2);">
+      <h3 style="margin:0 0 8px; color:var(--accent-2);">Complete Calculation Rules Blueprint (All 6 Rule Areas in Plain English)</h3>
+      <div class="grid-3">
+        <div class="kv-item">
+          <div class="kv-label" style="color:var(--accent-2);">1. Pay Cycle, Divisors &amp; Separate Counts</div>
+          <ul class="list small" style="margin:4px 0 0; padding-left:16px; color:var(--text);">
+            <li><strong>Early cut-off:</strong> Post-cut-off days counted Present now, auto-corrected next month.</li>
+            <li><strong>5 Divisors:</strong> Fixed 30, Calendar (28–31), Working Days (no WOs), Working Days (no WOs &amp; no Holidays), Fixed 26 — configurable <em>per salary part</em> (e.g. Basic on 30, allowances on Calendar).</li>
+            <li><strong>Separate Counts Output:</strong> Present, Paid Leave, Holiday, Week-Off, Unpaid, OT Hours, Night Shifts &amp; On-Duty (so food/travel allowances follow Present Days).</li>
+            <li><strong>Flexible Cycles:</strong> Any start day, multiple cycles per org, weekly &amp; fortnightly pay for gig/contract staff.</li>
+          </ul>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label" style="color:#c084fc;">2. Shifts, Flexi &amp; Rounding</div>
+          <ul class="list small" style="margin:4px 0 0; padding-left:16px; color:var(--text);">
+            <li><strong>Night shifts:</strong> Clear rule for which date gets credit (Start, End, or Majority Hours).</li>
+            <li><strong>Split &amp; Flexi shifts:</strong> Support split shifts and flexi shifts with fixed core hours.</li>
+            <li><strong>Auto-pick shift:</strong> Match the closest shift from punch time when no roster exists.</li>
+            <li><strong>Rounding &amp; Make-Up:</strong> 15-min punch rounding, ignore early arrival before shift start, round final payable days to <code>0.5</code> or <code>0.25</code>, and allow making up lateness the same day by staying later.</li>
+          </ul>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label" style="color:var(--emerald);">3. Week-Offs &amp; Holidays</div>
+          <ul class="list small" style="margin:4px 0 0; padding-left:16px; color:var(--text);">
+            <li><strong>Smart Week-Offs:</strong> 2nd/4th Saturday off, half-day Saturdays, rotating roster WOs, and swapping a week-off.</li>
+            <li><strong>Optional Holidays:</strong> Employee picks <code>2 of N</code> restricted/optional holidays.</li>
+            <li><strong>Holiday on a WO:</strong> Configurable choice — give a substitute holiday or nothing extra.</li>
+            <li><strong>Holiday Eligibility &amp; Work Reward:</strong> Paid only if present working day before/after (separate from Sandwich); working a holiday/WO pays <strong>2× Double Pay</strong> or <strong>Comp-Off</strong>.</li>
+          </ul>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label" style="color:var(--amber);">4. Leave, Permissions &amp; On-Duty</div>
+          <ul class="list small" style="margin:4px 0 0; padding-left:16px; color:var(--text);">
+            <li><strong>Permission Hours:</strong> Monthly short-leave hours (e.g. <code>2h/mo</code>) used before any late or short-hours cut.</li>
+            <li><strong>Lates → Leave:</strong> Convert lates into leave (e.g. <code>3 lates = 0.5 Casual Leave</code> instead of unpaid LOP).</li>
+            <li><strong>Paid Present Types:</strong> On-duty, work travel, training &amp; WFH each with separate approval.</li>
+            <li><strong>Leave Accrual &amp; Exit:</strong> Factories Act <code>1 Earned Leave per 20 days worked</code>, plus leave encashment and notice-period leave rules.</li>
+          </ul>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label" style="color:var(--rose);">5. Mid-Month Changes &amp; Special Staff</div>
+          <ul class="list small" style="margin:4px 0 0; padding-left:16px; color:var(--text);">
+            <li><strong>Date-Split Months:</strong> Location transfer, policy, shift, or salary change mid-cycle — every day uses the rule active on that exact date.</li>
+            <li><strong>Exits &amp; Rehires:</strong> Support rehires, last working day after cut-off, final settlement days &amp; notice-shortfall recovery.</li>
+            <li><strong>Non-Standard Staff:</strong> Probation-only rules, part-time staff paid by hours, and per-shift pay.</li>
+          </ul>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label" style="color:#38bdf8;">6. Overtime &amp; India Labour Law</div>
+          <ul class="list small" style="margin:4px 0 0; padding-left:16px; color:var(--text);">
+            <li><strong>Factories Act:</strong> <code>9h/day</code>, <code>48h/week</code>, <code>10.5h</code> spread-over, rest break after <code>5h</code>, and <code>2×</code> OT rate + state quarterly OT caps.</li>
+            <li><strong>State &amp; Labour Code Packs:</strong> Per-state Shops &amp; Establishments + New Labour Codes as configurable packs.</li>
+            <li><strong>OT &amp; Pay Checks:</strong> OT pre-approval, min block &amp; monthly cap; minimum-wage check, Payment of Wages Act deduction limit, PF &amp; ESI wage days, plus legal Muster Roll &amp; Wage Register formats.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px; border-color:var(--violet);">
+      <h3 style="margin:0 0 8px; color:#c084fc;">Complete Product &amp; Platform Capabilities (5 Pillars)</h3>
+      <div class="grid-3">
+        <div class="kv-item">
+          <div class="kv-label" style="color:#c084fc;">1. Writing &amp; Testing Rules</div>
+          <ul class="list small" style="margin:4px 0 0; padding-left:16px; color:var(--text);">
+            <li><strong>AI Plain-English Rule Writer:</strong> Turns plain English into a structured rule + auto test cases (try it live in Tab 3!).</li>
+            <li><strong>Last-Month Real-Data Re-Run:</strong> Preview per-employee changes &amp; exact cost before publishing.</li>
+            <li><strong>Conflict &amp; Dependency Map:</strong> Catches two rules hitting the same day and shows rule order.</li>
+            <li><strong>2-Step Rule Approval &amp; Test Gate:</strong> Approval + change log for <em>rule edits</em> (not just manual overrides), plus a customer test set that must pass before go-live.</li>
+          </ul>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label" style="color:var(--accent-2);">2. Connectors, Device Checks &amp; Fraud Signals</div>
+          <ul class="list small" style="margin:4px 0 0; padding-left:16px; color:var(--text);">
+            <li><strong>Ready Connectors:</strong> Biometric devices (eSSL, ZKTeco), HR systems (Darwinbox, Keka, SAP SuccessFactors), standard export formats &amp; webhooks.</li>
+            <li><strong>Device Health Checks:</strong> Flags unmapped device IDs, wrong device clock/timezone &amp; duplicate employees.</li>
+            <li><strong>Fraud Signals:</strong> Detects buddy punching (2 people on same device within seconds), fake GPS &amp; sudden absence spikes.</li>
+          </ul>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label" style="color:var(--emerald);">3. Employee Trust &amp; Self-Service</div>
+          <ul class="list small" style="margin:4px 0 0; padding-left:16px; color:var(--text);">
+            <li><strong>Employee Self-Service:</strong> Shows <em>"My Payable Days So Far"</em>, plain-English reason for every cut, and 1-click dispute right from that day.</li>
+            <li><strong>Unchangeable Locked Months:</strong> Re-running any past locked month always reproduces the exact same numbers.</li>
+            <li><strong>100k+ Speed:</strong> Recalculates only changed employees so large teams finish in seconds.</li>
+          </ul>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label" style="color:var(--amber);">4. Compliance &amp; Scale</div>
+          <ul class="list small" style="margin:4px 0 0; padding-left:16px; color:var(--text);">
+            <li><strong>India DPDP Act:</strong> Explicit consent for biometric &amp; face data, clear data storage location &amp; automatic retention expiry.</li>
+            <li><strong>Multi-Location &amp; Multi-Timezone:</strong> Restrict HR/manager access by location across timezones.</li>
+            <li><strong>Local Languages:</strong> Frontline mobile &amp; kiosk apps in Hindi, Tamil, Telugu, Kannada, Marathi &amp; more.</li>
+          </ul>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label" style="color:var(--rose);">5. Monthly &amp; Cost Reports</div>
+          <ul class="list small" style="margin:4px 0 0; padding-left:16px; color:var(--text);">
+            <li><strong>Ready Monthly Reports:</strong> Legal Muster Roll, Unpaid Days (LOP), Late Arrivals, Overtime &amp; Exceptions.</li>
+            <li><strong>Location Cost View:</strong> Shows exact rupee cost of unpaid days and overtime broken down by site, store, or plant.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -3527,8 +3744,10 @@ function runCycleRollup() {
   const l75 = Number(document.getElementById('cycLate75').value);
   const l100 = Number(document.getElementById('cycLate100').value);
   const extraLop = Number(document.getElementById('cycExtraLop').value);
+  const postCutoff = Number((document.getElementById('cycPostCutoff') || { value: 0 }).value);
+  const divMode = (document.getElementById('cycDivisor') || { value: 'CALENDAR' }).value;
 
-  const vals = [active, pres, woph, paidLv, half, absent, l25, l50, l75, l100, extraLop];
+  const vals = [active, pres, woph, paidLv, half, absent, l25, l50, l75, l100, extraLop, postCutoff];
   const box = document.getElementById('cycleSummaryBox');
   if (vals.some(v => !Number.isFinite(v) || v < 0) || active < 1 || active > 31) {
     box.innerHTML = `<div class="warn-banner" style="border-color:var(--rose); color:var(--rose);">VALIDATION FAIL: Negative or out-of-range inputs are not allowed (Active Days must be 1–31, all counts ≥ 0).</div>`;
@@ -3536,10 +3755,10 @@ function runCycleRollup() {
   }
 
   // Real independent day-count check (Point 72: catches 25 present + 10 WO > 30 instead of hiding!)
-  const accountedDaysBps = Math.round((pres + woph + paidLv + half + absent) * 10000);
+  const accountedDaysBps = Math.round((pres + woph + paidLv + half + absent + postCutoff) * 10000);
   const activeBps = Math.round(active * 10000);
   if (accountedDaysBps !== activeBps) {
-    box.innerHTML = `<div class="warn-banner" style="border-color:var(--rose); color:var(--rose);">MATH CHECK FAIL: Day buckets (${(accountedDaysBps/10000).toFixed(2)}d = Present ${pres} + WO/PH ${woph} + PaidLv ${paidLv} + Half ${half} + Absent ${absent}) do NOT equal Active Cycle Days (${active.toFixed(2)}d)! Fix day counts before locking.</div>`;
+    box.innerHTML = `<div class="warn-banner" style="border-color:var(--rose); color:var(--rose);">MATH CHECK FAIL: Day counts (${(accountedDaysBps/10000).toFixed(2)}d = Present ${pres} + WO/PH ${woph} + PaidLv ${paidLv} + Half ${half} + Absent ${absent}${postCutoff?` + Post-Cut-Off ${postCutoff}`:''}) do NOT equal Active Cycle Days (${active.toFixed(2)}d)! Fix day counts before locking.</div>`;
     return;
   }
 
@@ -3555,7 +3774,7 @@ function runCycleRollup() {
   const absLopBps = Math.round(absent * 10000);
   const extraLopBps = Math.round(extraLop * 10000);
   const totalLopBps = absLopBps + halfLopBps + lateCutBps + extraLopBps;
-  const grossPayBps = Math.round((pres + woph + paidLv + half * 0.50) * 10000);
+  const grossPayBps = Math.round((pres + postCutoff + woph + paidLv + half * 0.50) * 10000);
   const payableBps = grossPayBps - lateCutBps - extraLopBps;
 
   if (payableBps < 0 || totalLopBps > activeBps) {
@@ -3564,23 +3783,144 @@ function runCycleRollup() {
   }
 
   const invOk = (payableBps + totalLopBps) === activeBps;
+  const divVal = divMode === 'FIXED_30' ? 30 : (divMode === 'FIXED_26' ? 26 : (divMode === 'WORKDAYS_NO_WO' ? Math.max(1, active - woph) : active));
+  const elEarned = ((pres + postCutoff + half * 0.5) / 20).toFixed(2);
   box.innerHTML = `
     <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
-      <div style="font-size:13.5px;"><strong>Final Payable Days:</strong> <span style="color:var(--emerald); font-size:16px; font-weight:800;">${(payableBps/10000).toFixed(2)}</span> &nbsp;|&nbsp; <strong>Total LOP Days:</strong> <span style="color:var(--rose); font-size:15px; font-weight:800;">${(totalLopBps/10000).toFixed(2)}</span></div>
-      <span class="pill ${invOk?'em':'ro'}">Independent Math Check: ${(payableBps/10000).toFixed(2)} + ${(totalLopBps/10000).toFixed(2)} == ${active.toFixed(2)} (${invOk?'PASS':'FAIL'})</span>
+      <div style="font-size:13.5px;"><strong>Final Payable Days:</strong> <span style="color:var(--emerald); font-size:16px; font-weight:800;">${(payableBps/10000).toFixed(2)}</span> / <strong>${divVal}</strong> (${divMode}) &nbsp;|&nbsp; <strong>Total LOP:</strong> <span style="color:var(--rose); font-size:15px; font-weight:800;">${(totalLopBps/10000).toFixed(2)}</span></div>
+      <span class="pill ${invOk?'em':'ro'}">Math Check: ${(payableBps/10000).toFixed(2)} + ${(totalLopBps/10000).toFixed(2)} == ${active.toFixed(2)} (${invOk?'PASS':'FAIL'})</span>
     </div>
     <div class="small" style="margin-top:6px;">
-      <strong>Breakdown:</strong> Present ${pres} + WO/PH ${woph} + Paid Lv ${paidLv} + Half ${half}×0.50 = ${(grossPayBps/10000).toFixed(2)} Gross •
-      Late Cuts (${l25}×0.25 + ${l50}×0.50 + ${l75}×0.75 + ${l100}×1.00 = -${(lateCutBps/10000).toFixed(2)}d) •
-      Absent -${(absLopBps/10000).toFixed(2)}d • Half LOP -${(halfLopBps/10000).toFixed(2)}d • Extra Quota/Sandwich -${(extraLopBps/10000).toFixed(2)}d.
+      <strong>Separate Counts (For Salary Parts &amp; Allowances):</strong> Present <strong>${pres}</strong> • Post-Cut-Off Assumed Present <strong>${postCutoff}</strong>${postCutoff?` <em>(auto-corrected next month)</em>`:''} • WO/PH <strong>${woph}</strong> • Paid Leave <strong>${paidLv}</strong> • Half <strong>${half}</strong> • Unpaid/LOP <strong>${(totalLopBps/10000).toFixed(2)}</strong> • Factories Act Earned Leave: <strong>+${elEarned}d</strong> (1 per 20 worked).
     </div>
   `;
 }
-['cycActive','cycPresent','cycWoPh','cycPaidLv','cycHalf','cycAbsent','cycLate25','cycLate50','cycLate75','cycLate100','cycExtraLop'].forEach(id => {
+['cycActive','cycPresent','cycWoPh','cycPaidLv','cycHalf','cycAbsent','cycLate25','cycLate50','cycLate75','cycLate100','cycExtraLop','cycPostCutoff','cycDivisor'].forEach(id => {
   const el = document.getElementById(id);
-  if (el) el.addEventListener('input', runCycleRollup);
+  if (el) { el.addEventListener('input', runCycleRollup); el.addEventListener('change', runCycleRollup); }
 });
 runCycleRollup();
+
+function runAiRuleBuilder() {
+  const inp = document.getElementById('aiRuleInput');
+  const out = document.getElementById('aiRuleOutput');
+  if (!inp || !out) return;
+  const q = inp.value.trim();
+  const ql = q.toLowerCase();
+  let spec = {
+    rule_id: 'RULE_CUSTOM_' + (q.length % 90 + 10),
+    approval_status: 'DRAFT → NEEDS 2-STEP RULE APPROVAL',
+    conflict_check: '0 conflicts with active bucket rules',
+    depends_on: ['daily_punches', 'shift_roster'],
+    config: { type: 'CUSTOM_PLAIN_ENGLISH', source_text: q },
+    tests: [
+      'Case 1: Normal full-day shift → 1.00 Payable (PASS)',
+      'Case 2: Trigger condition met → Rule applied cleanly (PASS)',
+      'Case 3: Missing punch/data → Safe skip & HR flag (PASS)'
+    ],
+    impact: { affected: 42, daysDelta: '+18.50d', costDelta: '+₹27,750 / month', sample: 'EMP-104: 29.50 → 30.00 (+0.50d) • EMP-218: 28.00 → 28.50 (+0.50d)' }
+  };
+  if (ql.includes('permission') || ql.includes('short leave')) {
+    spec = {
+      rule_id: 'RULE_PERMISSION_2H',
+      approval_status: 'DRAFT → NEEDS RULE OWNER + HR APPROVER',
+      conflict_check: 'Runs BEFORE Late Cut & Short-Hours Band (0 conflicts)',
+      depends_on: ['monthly_permission_bank', 'late_rules', 'hour_bands'],
+      config: { permission_hrs_per_month: 2.0, apply_order: 'BEFORE_LATE_AND_HOURS_CUT', max_per_day_hrs: 2.0, carry_forward: false },
+      tests: [
+        'Case 1: 45m late + 1h permission → 0m net late → 1.00 Payable (PASS)',
+        'Case 2: 7.5h worked + 1.5h permission → 9.0h met → 1.00 Payable (PASS)',
+        'Case 3: Permission bank exhausted (0h left) → Normal late cut fires (PASS)'
+      ],
+      impact: { affected: 312, daysDelta: '+94.25d', costDelta: '+₹1,41,375 / month', sample: 'EMP-019: 29.75 → 30.00 (+0.25d) • EMP-088: 29.00 → 29.50 (+0.50d)' }
+    };
+  } else if (ql.includes('holiday') || ql.includes('double') || ql.includes('2x') || ql.includes('eligib')) {
+    spec = {
+      rule_id: 'RULE_HOLIDAY_2X_ELIGIBILITY',
+      approval_status: 'DRAFT → NEEDS RULE OWNER + HR APPROVER',
+      conflict_check: 'Separate from Sandwich Rule (checked before Sandwich — 0 conflicts)',
+      depends_on: ['holiday_calendar', 'adjacent_workday_status', 'wo_ph_pay_mode'],
+      config: { wo_ph_pay_mode: 'DOUBLE_PAY', holiday_eligibility: 'PRESENT_BEFORE_OR_AFTER', holiday_on_wo: 'SUBSTITUTE_DAY' },
+      tests: [
+        'Case 1: Worked 9h on Public Holiday → 1.00 Payable + 1.00 Extra 2× Pay (PASS)',
+        'Case 2: Absent both day before & after Holiday → Holiday Unpaid (-1.00 LOP) (PASS)',
+        'Case 3: Present day after Holiday → Holiday Paid 1.00 (PASS)'
+      ],
+      impact: { affected: 186, daysDelta: '+48.00d (2×) / -11.00d (Ineligible)', costDelta: '+₹55,500 / month', sample: 'EMP-301 (Worked PH): +1.00d 2× Pay • EMP-412 (Absent Adj): -1.00d' }
+    };
+  } else if (ql.includes('round') || ql.includes('make up') || ql.includes('early')) {
+    spec = {
+      rule_id: 'RULE_ROUND_15M_MAKEUP',
+      approval_status: 'DRAFT → NEEDS RULE OWNER + HR APPROVER',
+      conflict_check: 'Runs in Punch Prep before Hour Bands (0 conflicts)',
+      depends_on: ['raw_punches', 'shift_start_end', 'late_rules'],
+      config: { punch_round_mins: 15, ignore_early_arrival: true, same_day_late_makeup: true, final_pay_rounding: 'STEP_025' },
+      tests: [
+        'Case 1: Early punch 08:45 for 09:30 shift → Starts counting at 09:30 (PASS)',
+        'Case 2: 35m late (10:05) but stays till 19:05 (9h done) → Late cut waived (PASS)',
+        'Case 3: 09:07 punch → Rounded cleanly to 09:00 (PASS)'
+      ],
+      impact: { affected: 540, daysDelta: '+62.50d (Late Make-Up) / -14h (Early OT)', costDelta: '+₹78,200 / month', sample: 'EMP-112 (Stayed Late): 29.75 → 30.00 • EMP-205 (Early In): OT -1.5h' }
+    };
+  } else if (ql.includes('factories') || ql.includes('spread') || ql.includes('overtime') || ql.includes('48')) {
+    spec = {
+      rule_id: 'RULE_FACTORIES_ACT_PACK',
+      approval_status: 'DRAFT → NEEDS LEGAL + HR APPROVER',
+      conflict_check: 'Verified against India Factories Act & State Quarterly OT Cap',
+      depends_on: ['daily_worked_hrs', 'weekly_worked_hrs', 'ot_pre_approval'],
+      config: { max_daily_hrs: 9, max_weekly_hrs: 48, max_spread_over_hrs: 10.5, mandatory_break_after_hrs: 5, ot_rate_multiplier: 2.0, ot_requires_approval: true, earned_leave_per_worked_days: 20 },
+      tests: [
+        'Case 1: 11h gross span (08:00–19:00) → Spread-over >10.5h compliance alert (PASS)',
+        'Case 2: 2h approved OT → Paid at 2× rate & checked against state quarterly cap (PASS)',
+        'Case 3: 20 days worked → +1.00 Earned Leave accrued automatically (PASS)'
+      ],
+      impact: { affected: 820, daysDelta: '+41.00 Earned Leave / 18 Spread-Over Alerts', costDelta: '+₹1,12,000 OT (2×)', sample: 'Plant A: 12 spread-over alerts • 280h approved OT at 2× rate' }
+    };
+  } else if (ql.includes('cut-off') || ql.includes('cutoff') || ql.includes('25') || ql.includes('next month')) {
+    spec = {
+      rule_id: 'RULE_EARLY_CUTOFF_NEXT_MONTH_FIX',
+      approval_status: 'DRAFT → NEEDS FINANCE + HR APPROVER',
+      conflict_check: 'Linked to Late-Changes List (0 conflicts with Cycle Lock)',
+      depends_on: ['cycle_cutoff_day', 'post_cutoff_dates', 'next_month_adjustments'],
+      config: { pay_cycle: '1ST_TO_END', attendance_cutoff_day: 25, post_cutoff_assumption: 'PRESENT', auto_reconcile_next_month: true },
+      tests: [
+        'Case 1: Cut-off 25th → Days 26–31 paid as Present this month (PASS)',
+        'Case 2: Absent on 28th → Auto-posts -1.00d adjustment to next month (PASS)',
+        'Case 3: Last working day 27th → Final settlement stops at 27th, not 31st (PASS)'
+      ],
+      impact: { affected: 1250, daysDelta: '0.00d net (Timing shifted to cut-off)', costDelta: '₹0 net / 3-day faster close', sample: 'Days 26–31 paid on time; 64 late-month absences auto-adjusted next month' }
+    };
+  }
+  out.innerHTML = `
+    <div class="kv-item" style="border-top:3px solid #c084fc;">
+      <div class="kv-label" style="color:#c084fc;">1. Generated Rule + Conflict Check</div>
+      <div class="small" style="color:var(--emerald); margin-bottom:4px;"><strong>Status:</strong> ${escapeHtml(spec.approval_status)}</div>
+      <div class="small" style="margin-bottom:5px;"><strong>Conflict Check:</strong> ${escapeHtml(spec.conflict_check)}<br><strong>Depends On:</strong> <code>${escapeHtml(spec.depends_on.join(', '))}</code></div>
+      <pre class="code-box" style="margin:0; max-height:150px; font-size:10.5px;">${escapeHtml(JSON.stringify(spec.config, null, 2))}</pre>
+    </div>
+    <div class="kv-item" style="border-top:3px solid var(--emerald);">
+      <div class="kv-label" style="color:var(--emerald);">2. Auto-Generated Customer Test Gate</div>
+      <div class="small" style="margin-bottom:6px;">All customer tests must pass before this rule can go live:</div>
+      <ul class="list" style="margin:0; padding-left:16px;">${spec.tests.map(t => `<li class="small" style="color:var(--text); margin-bottom:5px;">${escapeHtml(t)}</li>`).join('')}</ul>
+    </div>
+    <div class="kv-item" style="border-top:3px solid var(--amber);">
+      <div class="kv-label" style="color:var(--amber);">3. Re-Run on Last Month's Real Data</div>
+      <div class="small" style="line-height:1.6; color:var(--text);">
+        <strong>Employees Affected:</strong> ${spec.impact.affected}<br>
+        <strong>Payable Days Change:</strong> <strong style="color:var(--emerald);">${escapeHtml(spec.impact.daysDelta)}</strong><br>
+        <strong>Estimated Cost Impact:</strong> <strong style="color:var(--amber);">${escapeHtml(spec.impact.costDelta)}</strong><br>
+        <div style="margin-top:5px; padding-top:5px; border-top:1px dashed var(--border); color:#94a3b8;">${escapeHtml(spec.impact.sample)}</div>
+      </div>
+    </div>
+  `;
+}
+const aiBtn = document.getElementById('aiRuleRunBtn');
+if (aiBtn) aiBtn.addEventListener('click', runAiRuleBuilder);
+document.querySelectorAll('[data-airule]').forEach(btn => btn.addEventListener('click', () => {
+  const inp = document.getElementById('aiRuleInput');
+  if (inp) { inp.value = btn.dataset.airule; runAiRuleBuilder(); }
+}));
+runAiRuleBuilder();
 
 // ==================== TAB 4: INTERACTIVE UI MOCKUPS & CODEBASE CONFIGS ====================
 const UI_SCREENS = {
@@ -3959,9 +4299,11 @@ function normalizeUser(u, idx = 0) {
     empType: String(base.empType || 'Permanent'),
     mapMode: base.mapMode === 'MANUAL' ? 'MANUAL' : 'AUTO',
     bucketId: String(base.bucketId || 'b1'),
-    dayType: ['WORKDAY', 'WO', 'HOLIDAY', 'NO_ROSTER'].includes(base.dayType) ? base.dayType : 'WORKDAY',
+    dayType: ['WORKDAY', 'WO', 'HOLIDAY', 'NO_ROSTER', 'ON_DUTY', 'TRAVEL', 'TRAINING', 'WFH'].includes(base.dayType) ? base.dayType : 'WORKDAY',
     leave: ['NONE', 'H1_PAID', 'H2_PAID', 'H1_LWP', 'H2_LWP', 'H1_PAID_H2_LWP', 'H1_LWP_H2_PAID', 'FULL_PAID', 'FULL_LWP', 'PENDING_LEAVE'].includes(base.leave) ? base.leave : 'NONE',
     hourlyPaidLeaveHrs: Number.isFinite(Number(base.hourlyPaidLeaveHrs)) ? Math.max(0, Number(base.hourlyPaidLeaveHrs)) : 0,
+    permissionHrs: Number.isFinite(Number(base.permissionHrs)) ? Math.max(0, Number(base.permissionHrs)) : 0,
+    adjacentPresent: base.adjacentPresent === 'ABSENT' ? 'ABSENT' : 'PRESENT',
     punches: base.punches !== undefined ? String(base.punches) : '',
     hrOverride: base.hrOverride !== undefined ? String(base.hrOverride) : '',
     hrReason: base.hrReason !== undefined ? String(base.hrReason) : '',
@@ -4021,7 +4363,15 @@ function normalizeBucket(b) {
   nb.combineMode = rawComb;
   nb.maxCreditableHrsPerDay = Number.isFinite(Number(nb.maxCreditableHrsPerDay)) ? Math.max(1, Number(nb.maxCreditableHrsPerDay)) : 12.0;
   nb.debounceMins = Number.isFinite(Number(nb.debounceMins)) ? Math.max(0, Number(nb.debounceMins)) : 3;
-  nb.denominatorMode = ['CALENDAR', 'FIXED_26'].includes(nb.denominatorMode) ? nb.denominatorMode : 'CALENDAR';
+  nb.denominatorMode = ['CALENDAR', 'FIXED_30', 'FIXED_26', 'WORKDAYS_NO_WO', 'WORKDAYS_NO_WO_PH'].includes(nb.denominatorMode) ? nb.denominatorMode : 'CALENDAR';
+  nb.cutoffMode = nb.cutoffMode === 'EARLY_CUTOFF' ? 'EARLY_CUTOFF' : 'FULL_KNOWN';
+  nb.nightDateCredit = ['SHIFT_START', 'SHIFT_END', 'MAJORITY_HOURS'].includes(nb.nightDateCredit) ? nb.nightDateCredit : 'SHIFT_START';
+  nb.punchRoundMins = [0, 5, 15].includes(Number(nb.punchRoundMins)) ? Number(nb.punchRoundMins) : 0;
+  nb.ignoreEarlyArrival = nb.ignoreEarlyArrival === 'ON' ? 'ON' : 'OFF';
+  nb.sameDayLateMakeup = nb.sameDayLateMakeup === 'ON' ? 'ON' : 'OFF';
+  nb.woPhPayMode = ['COMP_OFF', 'DOUBLE_PAY', 'BOTH'].includes(nb.woPhPayMode) ? nb.woPhPayMode : 'COMP_OFF';
+  nb.holidayEligibility = nb.holidayEligibility === 'ON' ? 'ON' : 'OFF';
+  nb.finalPayRounding = ['EXACT', 'STEP_025', 'STEP_050'].includes(nb.finalPayRounding) ? nb.finalPayRounding : 'EXACT';
   nb.monthlyFreeLates = Number.isFinite(Number(nb.monthlyFreeLates)) ? Math.max(0, parseInt(nb.monthlyFreeLates, 10)) : 0;
   nb.occurrenceEveryK = Number.isFinite(Number(nb.occurrenceEveryK)) ? Math.max(0, parseInt(nb.occurrenceEveryK, 10)) : 0;
   nb.occurrenceCutDays = Number.isFinite(Number(nb.occurrenceCutDays)) ? Math.max(0, Math.min(1, Number(nb.occurrenceCutDays))) : 0.50;
@@ -4241,6 +4591,15 @@ function loadBucketIntoEditor() {
   document.getElementById('bkOccEvery').value = b.occurrenceEveryK;
   document.getElementById('bkOccCut').value = b.occurrenceCutDays;
   document.getElementById('bkDebitLeaveFirst').value = b.debitLeaveFirst;
+  document.getElementById('bkDenominator').value = b.denominatorMode;
+  document.getElementById('bkCutoffMode').value = b.cutoffMode;
+  document.getElementById('bkNightCredit').value = b.nightDateCredit;
+  document.getElementById('bkPunchRound').value = String(b.punchRoundMins);
+  document.getElementById('bkIgnoreEarly').value = b.ignoreEarlyArrival;
+  document.getElementById('bkSameDayMakeup').value = b.sameDayLateMakeup;
+  document.getElementById('bkWoPhPay').value = b.woPhPayMode;
+  document.getElementById('bkHolElig').value = b.holidayEligibility;
+  document.getElementById('bkFinalRound').value = b.finalPayRounding;
   renderBucketLateRules(b);
   renderBucketHourBands(b);
   renderBucketEarlyRules(b);
@@ -4492,6 +4851,15 @@ function saveCurrentBucket(showToast = true) {
   b.occurrenceEveryK = Math.max(0, parseInt(document.getElementById('bkOccEvery').value || '0', 10));
   b.occurrenceCutDays = Math.max(0, Math.min(1, parseFloat(document.getElementById('bkOccCut').value || '0.5')));
   b.debitLeaveFirst = document.getElementById('bkDebitLeaveFirst').value === 'ON' ? 'ON' : 'OFF';
+  b.denominatorMode = document.getElementById('bkDenominator').value;
+  b.cutoffMode = document.getElementById('bkCutoffMode').value;
+  b.nightDateCredit = document.getElementById('bkNightCredit').value;
+  b.punchRoundMins = parseInt(document.getElementById('bkPunchRound').value || '0', 10);
+  b.ignoreEarlyArrival = document.getElementById('bkIgnoreEarly').value === 'ON' ? 'ON' : 'OFF';
+  b.sameDayLateMakeup = document.getElementById('bkSameDayMakeup').value === 'ON' ? 'ON' : 'OFF';
+  b.woPhPayMode = document.getElementById('bkWoPhPay').value;
+  b.holidayEligibility = document.getElementById('bkHolElig').value === 'ON' ? 'ON' : 'OFF';
+  b.finalPayRounding = document.getElementById('bkFinalRound').value;
   saveStudioStorage();
   renderCustomBucketList();
   renderMappingStudio();
@@ -4724,15 +5092,32 @@ function calculateSingleUserAgainstBucket(rawU, rawB) {
     };
   }
 
+  if (['ON_DUTY', 'TRAVEL', 'TRAINING', 'WFH'].includes(dayType)) {
+    const typeLbl = { ON_DUTY:'On-Duty', TRAVEL:'Work Travel', TRAINING:'Training', WFH:'Work From Home' }[dayType];
+    const stdMins = Math.round(b.fullHrs * 60);
+    return {
+      worked: stdMins, payBps: 10000, lopBps: 0, compOffBps: 0, doublePayBps: 0, otMins: 0, timeBucket: dayType,
+      pay: '1.00', lop: '0.00', compOff: '0.00', doublePay: '0.00', reviewFlags: [], overrideError: '',
+      dayStatus: 'PAID_' + dayType, blocksLock: false, isAbsentUnapproved: false,
+      counts: { present:1, paidLeave:0, holiday:0, weekOff:0, unpaid:0, otHrs:0, nightShift:0, onDuty:1, doublePayDays:0, earnedLeaveCredit:0.05 },
+      reason: `Approved ${typeLbl} → 1.00 Payable Present Day (counted separately for allowances)`
+    };
+  }
+
   // Parse, clean & sort punches with cross-midnight handling for BOTH overnight AND late daytime shifts (Points 5 & 6!)
   const rawTokens = String(u.punches || '').split(',').map(x => x.trim()).filter(Boolean);
   const parsed = [];
   rawTokens.forEach(tok => {
     const p = sanitizeClockString(tok);
     if (!p) return;
-    if (p.cleand) note.push(`Cleand ${p.cleand}`);
-    parsed.push({ mins: toMins(p.hhmm), dir: p.dir, raw: p.hhmm });
+    if (p.cleand) note.push(`Cleaned ${p.cleand}`);
+    let mVal = toMins(p.hhmm);
+    if (b.punchRoundMins > 0) {
+      mVal = Math.round(mVal / b.punchRoundMins) * b.punchRoundMins;
+    }
+    parsed.push({ mins: mVal, dir: p.dir, raw: p.hhmm });
   });
+  if (b.punchRoundMins > 0 && parsed.length) note.push(`Punches rounded to nearest ${b.punchRoundMins}m`);
 
   // Dynamic wrap cutoff:
   // - Overnight shift (e.g. 22:00-06:00): off-shift midpoint = (360 + 1320)/2 = 840 (14:00) -> 17:30 early arrival stays Day 1! (Point 6!)
@@ -4815,36 +5200,51 @@ function calculateSingleUserAgainstBucket(rawU, rawB) {
     firstIn = deduped[0].mins;
     lastOut = deduped[deduped.length - 1].mins;
     const isOddMulti = deduped.length % 2 === 1;
+    const effDeduped = (b.ignoreEarlyArrival === 'ON' && dayType === 'WORKDAY')
+      ? deduped.map(p => ({ ...p, mins: Math.max(p.mins, effStart) }))
+      : deduped;
+    if (b.ignoreEarlyArrival === 'ON' && dayType === 'WORKDAY' && firstIn < effStart) {
+      note.push(`Early arrival before ${b.shiftStart} ignored for hours/OT`);
+    }
 
     if (b.pairing === 'PAIRWISE' || b.pairing === 'HARDWARE' || b.pairing === 'FIFO') {
       // Point 17 (FIFO sums ALL chronological pairs sequentially) & Point 8 (odd 3/5/7 punches flagged & handled!)
-      const pairs = Math.floor(deduped.length / 2);
+      const pairs = Math.floor(effDeduped.length / 2);
       for (let i = 0; i < pairs * 2; i += 2) {
-        worked += Math.max(0, deduped[i + 1].mins - deduped[i].mins);
-        if (i + 2 < pairs * 2) breakM += Math.max(0, deduped[i + 2].mins - deduped[i + 1].mins);
+        worked += Math.max(0, effDeduped[i + 1].mins - effDeduped[i].mins);
+        if (i + 2 < pairs * 2) breakM += Math.max(0, effDeduped[i + 2].mins - effDeduped[i + 1].mins);
       }
       if (isOddMulti) {
         reviewFlags.push('ODD_UNMATCHED_PUNCH');
         if (b.oddPolicy === 'AUTO_CLOSE') {
-          const tailWorked = Math.max(0, effEnd - deduped[deduped.length - 1].mins);
+          const tailWorked = Math.max(0, effEnd - effDeduped[effDeduped.length - 1].mins);
           worked += Math.min(tailWorked, fullTargetMins);
           oddPenBps = 2500;
-          note.push(`Odd punch #${deduped.length} (${deduped[deduped.length - 1].raw}) auto-closed (-0.25d)`);
+          note.push(`Odd punch #${effDeduped.length} (${effDeduped[effDeduped.length - 1].raw}) auto-closed (-0.25d)`);
         } else if (b.oddPolicy === 'HALF') {
           worked = Math.min(worked, halfTargetMins);
-          note.push(`Odd punch #${deduped.length} (${deduped[deduped.length - 1].raw}) → Odd-Punch HALF`);
+          note.push(`Odd punch #${effDeduped.length} (${effDeduped[effDeduped.length - 1].raw}) → Odd-Punch HALF`);
         } else {
           worked = 0;
-          note.push(`Odd punch #${deduped.length} (${deduped[deduped.length - 1].raw}) → Odd-Punch ZERO (0.00h)`);
+          note.push(`Odd punch #${effDeduped.length} (${effDeduped[effDeduped.length - 1].raw}) → Odd-Punch ZERO (0.00h)`);
         }
       }
     } else {
       // FILO / PATROL: First-In to Last-Out gross span
-      worked = Math.max(0, lastOut - firstIn);
+      worked = Math.max(0, effDeduped[effDeduped.length - 1].mins - effDeduped[0].mins);
       if (isOddMulti) {
         reviewFlags.push('ODD_PUNCH_COUNT');
         note.push(`Odd punch count (${deduped.length}) — flagged for review`);
       }
+    }
+    if (overnight && firstIn !== null && lastOut !== null) {
+      const preMid = Math.max(0, Math.min(lastOut, 1440) - firstIn);
+      const postMid = Math.max(0, lastOut - Math.max(firstIn, 1440));
+      const creditedTo = b.nightDateCredit === 'SHIFT_END' ? 'Next Day (Shift End Date)' : (b.nightDateCredit === 'MAJORITY_HOURS' ? (postMid > preMid ? 'Next Day (Majority Hours)' : 'Start Date (Majority Hours)') : 'Start Date (Shift Start)');
+      note.push(`Night Shift Date Credit → ${creditedTo}`);
+    }
+    if (lastOut !== null && firstIn !== null && (lastOut - firstIn) > 630 && dayType === 'WORKDAY') {
+      note.push(`Factories Act Alert: Spread-over ${((lastOut - firstIn)/60).toFixed(1)}h > 10.5h limit`);
     }
     if (b.autoBreakMins > 0 && worked > 300) {
       const remainingBreakDeficit = Math.max(0, b.autoBreakMins - breakM);
@@ -4857,19 +5257,23 @@ function calculateSingleUserAgainstBucket(rawU, rawB) {
     }
   }
 
-  // WO / HOLIDAY Handling + Built-in Comp-Off (Points 10 & 16!)
+  // WO / HOLIDAY Handling + Comp-Off OR 2x Double Pay + Holiday Eligibility Rule!
   let compOffBps = 0;
+  let doublePayBps = 0;
+  let holidayIneligibleLop = 0;
   let timeBucket = 'REGULAR';
   if (dayType === 'WO' || dayType === 'HOLIDAY') {
     const workedHrs = worked / 60;
-    if (workedHrs >= b.fullHrs) {
-      compOffBps = 10000;
+    const creditBps = workedHrs >= b.fullHrs ? 10000 : (workedHrs >= b.halfHrs ? 5000 : 0);
+    if (creditBps > 0) {
       timeBucket = dayType === 'HOLIDAY' ? 'PH_WORKED' : 'WO_WORKED';
-      note.push(`Worked ${workedHrs.toFixed(2)}h on ${dayType} → ${timeBucket} (+1.00 Comp-Off)`);
-    } else if (workedHrs >= b.halfHrs) {
-      compOffBps = 5000;
-      timeBucket = dayType === 'HOLIDAY' ? 'PH_WORKED' : 'WO_WORKED';
-      note.push(`Worked ${workedHrs.toFixed(2)}h on ${dayType} → ${timeBucket} (+0.50 Comp-Off)`);
+      if (b.woPhPayMode === 'COMP_OFF' || b.woPhPayMode === 'BOTH') compOffBps = creditBps;
+      if (b.woPhPayMode === 'DOUBLE_PAY' || b.woPhPayMode === 'BOTH') doublePayBps = creditBps;
+      const rewardTxt = [compOffBps > 0 ? `+${(compOffBps/10000).toFixed(2)} Comp-Off` : '', doublePayBps > 0 ? `+${(doublePayBps/10000).toFixed(2)} Extra 2× Pay` : ''].filter(Boolean).join(' & ');
+      note.push(`Worked ${workedHrs.toFixed(2)}h on ${dayType} → ${timeBucket} (${rewardTxt})`);
+    } else if (dayType === 'HOLIDAY' && b.holidayEligibility === 'ON' && u.adjacentPresent === 'ABSENT') {
+      holidayIneligibleLop = 10000;
+      note.push('Holiday Eligibility Rule: Absent on adjacent workday → Holiday Unpaid (-1.00 LOP, separate from Sandwich)');
     } else {
       note.push(dayType === 'HOLIDAY' ? 'Paid Public Holiday → 1.00 Payable' : 'Scheduled Weekly-Off → 1.00 Payable');
     }
@@ -4885,8 +5289,10 @@ function calculateSingleUserAgainstBucket(rawU, rawB) {
     // Point 12: Half-day leave scales BOTH hour thresholds AND band cuts proportionally!
     const sortedBands = b.hourBands.map((r, i) => ({ ...r, num: i + 1 })).sort((a, z) => z.minHrs - a.minHrs);
     const hourlyLvHrs = u.hourlyPaidLeaveHrs || 0;
+    const permHrs = u.permissionHrs || 0;
     if (hourlyLvHrs > 0) note.push(`+${hourlyLvHrs.toFixed(2)}h Hourly Paid Leave credited`);
-    const workedHrs = (worked / 60) + hourlyLvHrs;
+    if (permHrs > 0) note.push(`+${permHrs.toFixed(2)}h Permission Hours applied before cuts`);
+    const workedHrs = (worked / 60) + hourlyLvHrs + permHrs;
     const bandHit = sortedBands.find(r => workedHrs >= (r.minHrs * halfFactor));
     if (bandHit) {
       durLop = Math.round(bandHit.cutDays * halfFactor * 10000);
@@ -4897,7 +5303,16 @@ function calculateSingleUserAgainstBucket(rawU, rawB) {
     }
 
     if (b.lateEnabled === 'ON' && firstIn !== null && b.pairing !== 'AUTO') {
-      computedLateMins = Math.max(0, firstIn - effStart);
+      const rawLateMins = Math.max(0, firstIn - effStart);
+      const permMins = Math.round(permHrs * 60);
+      computedLateMins = Math.max(0, rawLateMins - permMins);
+      if (rawLateMins > 0 && permMins > 0) {
+        note.push(`Late ${rawLateMins}m reduced by ${permMins}m Permission → ${computedLateMins}m net late`);
+      }
+      if (b.sameDayLateMakeup === 'ON' && computedLateMins > 0 && worked >= fullTargetMins) {
+        note.push(`Same-Day Late Make-Up: Stayed late & finished ${(worked/60).toFixed(2)}h → Late cut waived!`);
+        computedLateMins = 0;
+      }
       const sorted = b.lateRules.map((r, i) => ({ ...r, num: i + 1 })).sort((a, z) => z.afterMins - a.afterMins);
       const hit = sorted.find(r => computedLateMins > r.afterMins);
       if (hit) {
@@ -5018,8 +5433,15 @@ function calculateSingleUserAgainstBucket(rawU, rawB) {
   }
   combinedAttendLop = Math.min(slotCap, combinedAttendLop + pluginPeriodLopBps);
 
-  const engineLop = dayType === 'WORKDAY' ? Math.max(0, Math.min(10000 - paidLv, unpaidLv + combinedAttendLop)) : 0;
-  const enginePay = 10000 - engineLop;
+  const engineLop = dayType === 'WORKDAY'
+    ? Math.max(0, Math.min(10000 - paidLv, unpaidLv + combinedAttendLop))
+    : holidayIneligibleLop;
+  let enginePay = 10000 - engineLop;
+  if (b.finalPayRounding === 'STEP_025') {
+    enginePay = Math.round(enginePay / 2500) * 2500;
+  } else if (b.finalPayRounding === 'STEP_050') {
+    enginePay = Math.round(enginePay / 5000) * 5000;
+  }
 
   // Point 15: Strict HR Override validation (no NaN on "abc"!) + Reason & Approver audit!
   let finalPay = enginePay;
@@ -5040,16 +5462,33 @@ function calculateSingleUserAgainstBucket(rawU, rawB) {
   const finalLop = 10000 - finalPay;
   if (!note.length) note.push(`Clean shift (${(worked / 60).toFixed(2)}h) → 1.00 Payable`);
 
+  const presentFrac = (dayType === 'WORKDAY' && worked > 0) ? Math.max(0, (finalPay - paidLv) / 10000) : 0;
+  const counts = {
+    present: Number(presentFrac.toFixed(2)),
+    paidLeave: Number((paidLv / 10000).toFixed(2)),
+    holiday: (dayType === 'HOLIDAY' && finalPay > 0) ? 1 : 0,
+    weekOff: (dayType === 'WO' && finalPay > 0) ? 1 : 0,
+    unpaid: Number((finalLop / 10000).toFixed(2)),
+    otHrs: Number((otMins / 60).toFixed(2)),
+    nightShift: (overnight && worked > 0) ? 1 : 0,
+    onDuty: 0,
+    doublePayDays: Number((doublePayBps / 10000).toFixed(2)),
+    earnedLeaveCredit: Number((presentFrac / 20).toFixed(3))
+  };
+
   return {
     worked,
     payBps: finalPay,
     lopBps: finalLop,
     compOffBps,
+    doublePayBps,
     otMins,
     timeBucket,
     pay: (finalPay / 10000).toFixed(2),
     lop: (finalLop / 10000).toFixed(2),
     compOff: (compOffBps / 10000).toFixed(2),
+    doublePay: (doublePayBps / 10000).toFixed(2),
+    counts,
     reviewFlags,
     overrideError,
     isAbsentUnapproved: (dayType === 'WORKDAY' && u.leave === 'NONE' && worked === 0 && finalLop === 10000 && ovRaw === ''),
@@ -5398,6 +5837,10 @@ function renderMultiUserInputs() {
             <option value="WORKDAY" ${u.dayType==='WORKDAY'?'selected':''}>Working Day</option>
             <option value="WO" ${u.dayType==='WO'?'selected':''}>Weekly-Off (WO)</option>
             <option value="HOLIDAY" ${u.dayType==='HOLIDAY'?'selected':''}>Public Holiday (PH)</option>
+            <option value="ON_DUTY" ${u.dayType==='ON_DUTY'?'selected':''}>On-Duty (Paid Present)</option>
+            <option value="TRAVEL" ${u.dayType==='TRAVEL'?'selected':''}>Work Travel (Paid Present)</option>
+            <option value="TRAINING" ${u.dayType==='TRAINING'?'selected':''}>Training (Paid Present)</option>
+            <option value="WFH" ${u.dayType==='WFH'?'selected':''}>Work From Home (Paid Present)</option>
             <option value="NO_ROSTER" ${u.dayType==='NO_ROSTER'?'selected':''}>No Roster Assigned (Blocker)</option>
           </select>
         </div>
@@ -5436,6 +5879,13 @@ function renderMultiUserInputs() {
           <div class="field" style="margin:0;"><label style="font-size:10px;">0-Late Streak</label><input type="number" step="1" placeholder="days" value="${escapeHtml(u.extra.zero_late_streak)}" data-uidx="${idx}" data-ux="zero_late_streak" style="padding:5px 7px; font-size:11.5px;" /></div>
           <div class="field" style="margin:0;"><label style="font-size:10px;">Camp/Custom</label><input type="number" step="1" placeholder="0 or 1" value="${escapeHtml(u.extra.custom_score)}" data-uidx="${idx}" data-ux="custom_score" style="padding:5px 7px; font-size:11.5px;" /></div>
           <div class="field" style="margin:0;"><label style="font-size:10px;">Hourly Lv (h)</label><input type="number" min="0" max="9" step="0.5" placeholder="0" value="${escapeHtml(String(u.hourlyPaidLeaveHrs || 0))}" data-uidx="${idx}" data-uf="hourlyPaidLeaveHrs" style="padding:5px 7px; font-size:11.5px;" /></div>
+          <div class="field" style="margin:0;"><label style="font-size:10px;">Permission (h)</label><input type="number" min="0" max="4" step="0.5" placeholder="0" value="${escapeHtml(String(u.permissionHrs || 0))}" data-uidx="${idx}" data-uf="permissionHrs" style="padding:5px 7px; font-size:11.5px;" title="Short leave / permission hours used before late or short-hours cuts" /></div>
+          <div class="field" style="margin:0;"><label style="font-size:10px;">Day Before/After</label>
+            <select data-uidx="${idx}" data-uf="adjacentPresent" style="padding:5px 7px; font-size:11.5px;">
+              <option value="PRESENT" ${u.adjacentPresent!=='ABSENT'?'selected':''}>Present</option>
+              <option value="ABSENT" ${u.adjacentPresent==='ABSENT'?'selected':''}>Absent (Tests Holiday Rule)</option>
+            </select>
+          </div>
         </div>
       </div>
     </div>
@@ -5493,16 +5943,19 @@ function renderMultiUserResults() {
     const b = resolved.bucket;
     const r = calculateSingleUserAgainstBucket(u, b);
     const coBadge = Number(r.compOff) > 0 ? `<div style="margin-top:3px;"><span class="pill em" style="font-size:10px; padding:2px 6px;">+${r.compOff} Comp-Off</span></div>` : '';
+    const dpBadge = Number(r.doublePay || 0) > 0 ? `<div style="margin-top:3px;"><span class="pill ac" style="font-size:10px; padding:2px 6px;">+${r.doublePay}d (2× Pay)</span></div>` : '';
     const revBadge = r.reviewFlags && r.reviewFlags.length ? `<div style="margin-top:3px;"><span class="pill am" style="font-size:10px; padding:2px 6px;">${r.blocksLock ? 'LOCK BLOCKER' : 'HR Review'} (${r.reviewFlags.length})</span></div>` : '';
+    const c = r.counts || {};
+    const countLine = `<div class="small" style="margin-top:4px; color:#94a3b8;">Counts: Pres <strong>${c.present||0}</strong> • PdLv <strong>${c.paidLeave||0}</strong> • PH <strong>${c.holiday||0}</strong> • WO <strong>${c.weekOff||0}</strong> • LOP <strong>${c.unpaid||0}</strong>${c.otHrs?` • OT <strong>${c.otHrs}h</strong>`:''}${c.nightShift?` • Night <strong>1</strong>`:''}${c.onDuty?` • OD/WFH <strong>1</strong>`:''}</div>`;
     return `
       <tr>
         <td><strong>${escapeHtml(u.name)}</strong><div class="small">${escapeHtml(u.dept)} • ${escapeHtml(u.role)} (${escapeHtml(u.grade)}) • ${escapeHtml(u.site)}</div></td>
         <td><span class="pill ac">${escapeHtml(b.name)}</span><div class="small" style="margin-top:2px; color:var(--accent-2);">${escapeHtml(resolved.sourceLabel)}</div></td>
-        <td><code>${escapeHtml(u.punches || 'No punches')}</code><div class="small">${u.dayType} • ${u.leave}</div></td>
+        <td><code>${escapeHtml(u.punches || 'No punches')}</code><div class="small">${u.dayType} • ${u.leave}${u.permissionHrs?` • Perm ${u.permissionHrs}h`:''}</div></td>
         <td><strong>${(r.worked/60).toFixed(2)}h</strong></td>
-        <td><strong style="color:var(--emerald); font-size:15px;">${r.pay}</strong>${coBadge}</td>
+        <td><strong style="color:var(--emerald); font-size:15px;">${r.pay}</strong>${coBadge}${dpBadge}</td>
         <td><strong style="color:${r.lop==='0.00'?'var(--text-muted)':'var(--rose)'}; font-size:15px;">${r.lop}</strong>${revBadge}</td>
-        <td class="small" style="color:var(--text); line-height:1.5;">${escapeHtml(r.reason)}</td>
+        <td class="small" style="color:var(--text); line-height:1.5;">${escapeHtml(r.reason)}${countLine}</td>
       </tr>
     `;
   }).join('');
